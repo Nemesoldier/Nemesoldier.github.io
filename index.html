@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matías Gómez — Desarrollador Full Stack Junior</title>
+  <meta name="description" content="Portafolio de Matías Gómez — Desarrollador Full Stack Junior (Next.js, React, Node.js, TypeScript, WordPress/WooCommerce, Flutter, Supabase). Graduado UTN FRSR y estudiante de Ciberdefensa FADENA." />
+  <style>
+    :root {
+      --bg: #080d17;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: #253452;
+      --border-hover: #38bdf8;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --font: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --border-hover: #0284c7;
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 13, 23, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="light"] .nav { background: rgba(248, 250, 252, 0.92); }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-2);
+      padding: 0.42rem 0.72rem;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: var(--surface-2); color: var(--text); }
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      border-radius: 8px;
+      padding: 0.4rem 0.68rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 2.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    .avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 0.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-2);
+      max-width: 650px;
+      margin-bottom: 1.35rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s, filter 0.14s, border-color 0.14s;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.82rem; border-radius: 8px; }
+
+    .hero-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+    }
+    .avatar-wrap {
+      justify-self: center;
+      width: 196px;
+      height: 196px;
+      border-radius: 24px;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 19px;
+      display: block;
+      background: var(--surface);
+    }
+
+    /* Sections */
+    section { padding: 2.25rem 0; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    h2 {
+      font-size: clamp(1.38rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .project-card.hidden { display: none; }
+    .proj-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .proj-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .proj-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+    }
+    .proj-placeholder .icon { font-size: 2.3rem; margin-bottom: 0.45rem; }
+    .proj-placeholder .label { font-weight: 800; font-size: 1.05rem; color: var(--text); }
+    .proj-placeholder .sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+    .proj-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(8, 13, 23, 0.84);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .proj-body {
+      padding: 1.15rem 1.2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .proj-title { font-size: 1.1rem; font-weight: 800; }
+    .proj-year { font-size: 0.76rem; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+    .proj-role { font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+    .proj-desc { font-size: 0.9rem; color: var(--text-2); margin-bottom: 0.9rem; flex: 1; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    .tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+    }
+    .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    /* Stack grid */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+    .card p { font-size: 0.88rem; color: var(--text-2); }
+
+    /* Education */
+    .edu-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .edu-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .edu-item strong { font-size: 0.98rem; }
+    .edu-item .inst { font-size: 0.86rem; color: var(--muted); }
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* CTA / Footer */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .cta-box p { color: var(--text-2); max-width: 560px; margin: 0.45rem auto 1.2rem; font-size: 0.95rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
+      padding: 1.4rem 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 2.2rem 0 1.5rem;
+        text-align: left;
+      }
+      .avatar-wrap { order: -1; justify-self: start; width: 120px; height: 120px; border-radius: 18px; }
+      .avatar-wrap img { border-radius: 14px; }
+      .nav-links .hide-mob { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">MG</span>
+        <span>Matías Gómez</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link hide-mob" href="#proyectos">Proyectos</a>
+        <a class="nav-link hide-mob" href="#stack">Stack</a>
+        <a class="nav-link hide-mob" href="#educacion">Educación</a>
+        <a class="nav-link" href="./cv.html">Ver CV</a>
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema">☀️ Claro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="hero">
+      <div>
+        <div class="avail-pill"><span class="dot"></span> Disponible de inmediato · Full Time</div>
+        <h1>Hola, soy <span class="gradient-text">Matías Gómez</span></h1>
+        <p class="hero-sub">
+          <strong>Desarrollador Full Stack Junior</strong> · Técnico Superior en Programación (<strong>UTN FRSR</strong>, título en trámite) y estudiante de 2do año de <strong>Lic. en Ciberdefensa (FADENA)</strong>. Construyo tiendas online, sistemas de ticketing QR, sitios web desde cero y apps internas en producción.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./cv.html">📄 Ver CV Online</a>
+          <a class="btn btn-secondary" href="./cv.pdf" target="_blank" rel="noopener">⬇️ Descargar CV (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/Nemesoldier" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/matias-gomez-090ab4307/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 San Martín, Mendoza, Argentina</span>
+          <span>✉️ <a href="mailto:nemesoldier@gmail.com">nemesoldier@gmail.com</a></span>
+          <span>📱 +54 9 263 425-5267</span>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <img src="./assets/avatar.png" alt="Foto de Matías Gómez" />
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Trabajo Real</div>
+          <h2>Proyectos Destacados</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+          <button class="filter-btn active" type="button" onclick="filterProjects('all', this)">Todos (6)</button>
+          <button class="filter-btn" type="button" onclick="filterProjects('nextjs', this)">Next.js / React</button>
+          <button class="filter-btn" type="button" onclick="filterProjects('ecommerce', this)">E-Commerce &amp; Ticketing</button>
+          <button class="filter-btn" type="button" onclick="filterProjects('mobile', this)">Flutter / SQL</button>
+          <button class="filter-btn" type="button" onclick="filterProjects('github', this)">UTN / GitHub</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Ferretería Kevin -->
+        <article class="project-card" data-cats="nextjs ecommerce">
+          <div class="proj-media">
+            <img src="./assets/ferreteria-kevin.jpg" alt="Captura de Ferretería Kevin" loading="lazy" />
+            <span class="proj-badge">En producción</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-title">Ferretería Kevin</div>
+              <span class="proj-year">2026</span>
+            </div>
+            <div class="proj-role">Desarrollador Full Stack Junior — E-Commerce</div>
+            <p class="proj-desc">
+              Tienda online productiva construida con <strong>Next.js 16 (App Router)</strong>, React 19 y Supabase (Auth/SSR y Postgres). Incluye filtro dinámico de precios desde stock real, carrito/favoritos, drawer móvil, Mercado Pago, creación atómica de órdenes por RPC, rate limiting en checkout y exportación Excel/PDF.
+            </p>
+            <div class="tags">
+              <span class="tag">Next.js 16</span>
+              <span class="tag">React 19</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Tailwind 4</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Mercado Pago</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-primary btn-sm" href="https://ferreteriakevin.com/" target="_blank" rel="noopener">Ver sitio en vivo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- No Limits Oficial -->
+        <article class="project-card" data-cats="ecommerce">
+          <div class="proj-media">
+            <img src="./assets/no-limits.jpg" alt="Captura de Nuclear No-Limits San Martín de los Andes" loading="lazy" />
+            <span class="proj-badge">En producción</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-title">No Limits Oficial</div>
+              <span class="proj-year">2026</span>
+            </div>
+            <div class="proj-role">Desarrollador Web &amp; Ticketing (desde cero)</div>
+            <p class="proj-desc">
+              Sitio institucional y landing de venta para evento en Patagonia. Desarrollado sobre WordPress, Astra y Elementor Pro con módulos propios en HTML/CSS/JS (grilla dinámica, carrusel de sponsors y modal de actividades), WooCommerce + Tickera QR, Mercado Pago, flujo para Chile (CLP) y Meta Pixel (<code>eventID</code> UUID + CF7).
+            </p>
+            <div class="tags">
+              <span class="tag">WordPress</span>
+              <span class="tag">WooCommerce</span>
+              <span class="tag">Tickera QR</span>
+              <span class="tag">HTML / CSS / JS</span>
+              <span class="tag">Mercado Pago</span>
+              <span class="tag">Meta Pixel</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-primary btn-sm" href="https://nolimitsoficial.com.ar/san-martin-de-los-andes/" target="_blank" rel="noopener">Landing Evento ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://nolimitsoficial.com.ar/" target="_blank" rel="noopener">Sitio Home ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Boltick -->
+        <article class="project-card" data-cats="nextjs ecommerce">
+          <div class="proj-media">
+            <img src="./assets/boltick.jpg" alt="Captura de Boltick" loading="lazy" />
+            <span class="proj-badge">En producción</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-title">Boltick</div>
+              <span class="proj-year">2025 – 2026</span>
+            </div>
+            <div class="proj-role">Desarrollador Full Stack Junior — Frontend Web &amp; PWA</div>
+            <p class="proj-desc">
+              Plataforma de entradas digitales con código QR verificable. Desarrollo y maquetación de vistas de cartelera, eventos y entradas de usuario (<code>/eventos</code>, <code>/mis-tickets</code>) en Next.js App Router y React, diseño responsivo PWA, publicación en AWS S3 + CloudFront y colaboración en flujo de pagos Mercado Pago.
+            </p>
+            <div class="tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">React</span>
+              <span class="tag">PWA</span>
+              <span class="tag">AWS S3 / CloudFront</span>
+              <span class="tag">Mercado Pago</span>
+              <span class="tag">QR / Solana</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-primary btn-sm" href="https://boltick.com.ar/" target="_blank" rel="noopener">Ver sitio en vivo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Low Nation Oficial -->
+        <article class="project-card" data-cats="ecommerce">
+          <div class="proj-media">
+            <img src="./assets/low-nation.jpg" alt="Captura de Low Nation Oficial" loading="lazy" />
+            <span class="proj-badge">En producción</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-title">Low Nation Oficial</div>
+              <span class="proj-year">2025 – 2026</span>
+            </div>
+            <div class="proj-role">Desarrollador Web &amp; E-Commerce (Freelance)</div>
+            <p class="proj-desc">
+              Mantenimiento y personalización del sitio de venta de entradas para eventos automotores sobre WordPress, Elementor Pro, WooCommerce, Tickera (Bridge) y Mercado Pago. Incluye ajustes custom de carrito e interfaz (<code>lownation-cart-fix.css</code> y JS/jQuery DOM), enrutamiento a WhatsApp y soporte QR.
+            </p>
+            <div class="tags">
+              <span class="tag">WordPress</span>
+              <span class="tag">WooCommerce</span>
+              <span class="tag">Tickera QR</span>
+              <span class="tag">CSS / JS / jQuery</span>
+              <span class="tag">Mercado Pago</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-primary btn-sm" href="https://lownationoficial.com.ar/" target="_blank" rel="noopener">Ver sitio en vivo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stock Telecom / Burman -->
+        <article class="project-card" data-cats="mobile nextjs">
+          <div class="proj-media">
+            <div class="proj-placeholder">
+              <div class="icon">📦</div>
+              <div class="label">Stock Telecom &amp; Calculadora</div>
+              <div class="sub">Software interno · Burman S.A.S (privado)</div>
+            </div>
+            <span class="proj-badge">Uso interno</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-title">Burman S.A.S — Apps Internas</div>
+              <span class="proj-year">2024 – May 2026</span>
+            </div>
+            <div class="proj-role">Desarrollador de Software Interno &amp; Soporte</div>
+            <p class="proj-desc">
+              Diseño y desarrollo desde cero del sistema interno de inventario <strong>Stock Telecom</strong> en Flutter, Dart y SQL con reportes dinámicos en Excel y PDF; una <strong>Calculadora de Materiales</strong> conectada a Supabase; y el sitio corporativo <strong>VMB DATA</strong> en Next.js/React para digitalizar la operación diaria.
+            </p>
+            <div class="tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">Dart</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">Excel / PDF</span>
+            </div>
+            <div class="proj-links">
+              <span class="tag" style="color:var(--muted);">Proyecto privado corporativo</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- UTN & GitHub -->
+        <article class="project-card" data-cats="github nextjs">
+          <div class="proj-media">
+            <div class="proj-placeholder">
+              <div class="icon">🎓</div>
+              <div class="label">Repositorios UTN &amp; GitHub</div>
+              <div class="sub">Node.js/Express · Spring Boot · Python · Vue</div>
+            </div>
+            <span class="proj-badge">Open Source</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-title">Proyectos Académicos &amp; APIs</div>
+              <span class="proj-year">2023 – 2025</span>
+            </div>
+            <div class="proj-role">Tecnicatura en Programación — UTN (FRSR)</div>
+            <p class="proj-desc">
+              Colección pública en GitHub: API REST <strong>PERN-stack</strong> con Node.js, Express, PostgreSQL, Zod, bcrypt y JWT; CRUD backend en <strong>Java Spring Boot</strong>; sistema CRUD en <strong>Python</strong>; tienda en JavaScript vanilla y portafolio previo en <strong>Vue.js</strong>.
+            </p>
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">JWT / Zod</span>
+              <span class="tag">Java Spring</span>
+              <span class="tag">Python / Vue</span>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/Nemesoldier/Tecnicatura_Programacion" target="_blank" rel="noopener">Ver en GitHub ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Nemesoldier/PortafolioVueJs" target="_blank" rel="noopener">Repo Vue ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Tecnologías</div>
+          <h2>Stack Tecnológico</h2>
+        </div>
+      </div>
+      <div class="stack-grid">
+        <div class="card">
+          <h3>Frontend &amp; Mobile</h3>
+          <p>React 19, Next.js 16 (App Router), Vue.js, HTML5, CSS3, Tailwind CSS, Bootstrap, Zustand, SWR, Flutter (Mobile/Desktop), PWA.</p>
+        </div>
+        <div class="card">
+          <h3>Backend &amp; Bases de Datos</h3>
+          <p>Node.js, Express, APIs REST, PHP, Python, Java (Spring Boot básico), SQL (PostgreSQL, MySQL, Supabase Auth/SSR/RPC), JWT, Zod.</p>
+        </div>
+        <div class="card">
+          <h3>E-Commerce &amp; Ticketing</h3>
+          <p>WordPress, Elementor Pro, WooCommerce, Tickera + Bridge (QR), Mercado Pago, Contact Form 7, Meta Pixel (<code>fbq</code>), jsPDF y ExcelJS.</p>
+        </div>
+        <div class="card">
+          <h3>Seguridad &amp; Herramientas</h3>
+          <p>Git/GitHub, Linux, fundamentos de Ciberdefensa y OWASP (FADENA), Vitest/Playwright (básico), Docker (en aprendizaje), AWS S3/CloudFront, Vercel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="educacion">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Formación</div>
+          <h2>Educación &amp; Certificaciones</h2>
+        </div>
+      </div>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div>
+            <strong>Tecnicatura Superior en Programación</strong>
+            <div class="inst">Universidad Tecnológica Nacional (UTN — FRSR)</div>
+          </div>
+          <span class="status-pill">Finalizada · Título en trámite</span>
+        </div>
+        <div class="edu-item">
+          <div>
+            <strong>Licenciatura en Ciberdefensa</strong>
+            <div class="inst">Facultad de la Defensa Nacional (FADENA)</div>
+          </div>
+          <span class="status-pill">En curso · 2do año</span>
+        </div>
+        <div class="edu-item">
+          <div>
+            <strong>Especialización en Redes FTTH/GPON &amp; Reparación de PC</strong>
+            <div class="inst">FICOM (2019) · Instituto del Plata / ITP (2017)</div>
+          </div>
+          <span class="status-pill">Certificados</span>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h2>¿Buscás un desarrollador Junior con experiencia real?</h2>
+        <p>Estoy disponible de inmediato en jornada Full Time para sumarme a un equipo de desarrollo web, e-commerce o software.</p>
+        <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+          <a class="btn btn-primary" href="./cv.html">📄 Abrir CV Online</a>
+          <a class="btn btn-secondary" href="mailto:nemesoldier@gmail.com">✉️ Escribirme por Email</a>
+          <a class="btn btn-secondary" href="https://wa.me/5492634255267" target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Matías Gómez · San Martín, Mendoza, Argentina · Publicado en GitHub Pages
+  </footer>
+
+  <script>
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = t === 'dark' ? '☀️ Claro' : '🌙 Oscuro';
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('mg_portfolio_theme', next);
+      applyTheme(next);
+    }
+    function filterProjects(cat, el) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cats = (card.getAttribute('data-cats') || '').split(' ');
+        card.classList.toggle('hidden', cat !== 'all' && !cats.includes(cat));
+      });
+    }
+    applyTheme(localStorage.getItem('mg_portfolio_theme') || 'dark');
+  </script>
+</body>
+</html>

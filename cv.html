@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Matías Gómez | Desarrollador Full Stack Junior</title>
+  <meta name="description" content="Curriculum Vitae actualizado de Matías Gómez — Desarrollador Full Stack Junior (Next.js, React, Node.js, WordPress, Flutter, Supabase)." />
+  <style>
+    :root {
+      --bg: #080d17;
+      --surface: #0f172a;
+      --border: #253452;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .title { font-weight: 800; font-size: 0.98rem; }
+    .sub { font-size: 0.78rem; color: var(--text-2); }
+    .actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      background: #162036;
+      border: 1px solid var(--border);
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .viewer-wrap {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 1rem auto;
+      padding: 0 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    iframe.pdf-frame {
+      width: 100%;
+      height: calc(100vh - 115px);
+      min-height: 680px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .fallback-note {
+      font-size: 0.84rem;
+      color: var(--text-2);
+      text-align: center;
+    }
+    .fallback-note a { color: var(--accent); font-weight: 700; }
+    @media (max-width: 640px) {
+      iframe.pdf-frame { min-height: 500px; height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="title">CV — Matías Gómez</div>
+      <div class="sub">Desarrollador Full Stack Junior · ATS Friendly</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="./">← Volver al Portfolio</a>
+      <a class="btn" href="./cv.pdf" target="_blank" rel="noopener">🔗 Abrir PDF directo</a>
+      <a class="btn btn-primary" href="./cv.pdf" download="CV_Matias_Gomez_Full_Stack_Junior.pdf">⬇️ Descargar PDF</a>
+    </div>
+  </header>
+  <main class="viewer-wrap">
+    <iframe class="pdf-frame" src="./cv.pdf" title="CV Matías Gómez PDF"></iframe>
+    <p class="fallback-note">
+      ¿Estás en celular y no carga la vista previa? <a href="./cv.pdf" target="_blank" rel="noopener">Tocá acá para abrir o descargar el PDF directamente</a>.
+    </p>
+  </main>
+</body>
+</html>
